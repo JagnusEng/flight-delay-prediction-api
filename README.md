@@ -66,37 +66,37 @@ Client → FastAPI route → schema validation → preprocessing → scaler → 
 
 ## Model Pipeline
 
-Raw Dataset
-↓
-Data Cleaning
-↓
-Feature Engineering
-↓
-Train/Test Split
-↓
-Model Training (Logistic Regression)
-↓
-Model Evaluation
-↓
-Save Artifacts (model, scaler, feature columns)
+- Raw Dataset  
+  ↓
+- Data Cleaning  
+  ↓
+- Feature Engineering  
+  ↓
+- Train/Test Split  
+  ↓
+- Model Training (Logistic Regression)  
+  ↓
+- Model Evaluation  
+  ↓
+- Save Artifacts (model, scaler, feature columns)
 
 ## Prediction Pipeline
 
-API Input
-↓
-Validation
-↓
-Convert to DataFrame
-↓
-One-hot encoding
-↓
-Align feature columns
-↓
-Scale features
-↓
-Predict
-↓
-Return JSON response
+- API Input
+  ↓
+- Validation
+  ↓
+- Convert to DataFrame
+  ↓
+- One-hot encoding
+  ↓
+- Align feature columns
+  ↓
+- Scale features
+  ↓
+- Predict
+  ↓
+- Return JSON response
 
 ## Observations & Limitations
 
@@ -118,21 +118,37 @@ During testing, the following behaviors were observed:
 
 ## Project Structure
 
+This project follows a modular architecture:
+
+- **app/** → API logic and routes
+- **services/** → ML pipeline and prediction logic
+- **artifacts/** → trained model and preprocessing objects
+- **notebooks/** → model training and experimentation
+- **test/** → API testing
+
 Flight_Delay_API/
 │
 ├── app/
 │ ├── main.py
+│ ├── route.py
 │ ├── routes/
 │ │ └── predict.py
 │ ├── schemas.py
 │ ├── services/
-│ │ └── predict.py
+│ │ ├── model_loader.py
+│ │ ├── predictor.py
+│ │ └── preprocessing.py
 │
 ├── artifacts/
-│ ├── model.joblib
-│ ├── scaler.joblib
-│ ├── feature_columns.joblib
+│ ├── model.pkl
+│ ├── scaler.pkl
+│ ├── feature_columns.pkl
 │
 ├── notebooks/
+│ └── FlightDelay.ipynb
+│
+├── test/
+│ └── test_api.py
+│
 ├── requirements.txt
 └── README.md
